@@ -39,3 +39,12 @@ print(reliability_bins([0, 1], [0.2, 0.8], n_bins=2))
 ```
 
 Compare predicted positive-class probabilities with observed positive frequencies. Empty bins have no estimates. ECE depends on binning and sample size; report bin counts and evaluate on held-out predictions, not training data.
+
+## Distribution shift
+
+```python
+from drift import histogram_total_variation
+print(histogram_total_variation([0, 0, 1, 1], [0, 1, 1, 1], edges=[0.5])) # 0.25
+```
+
+Fixed reference-selected edges include both tails. Histogram total variation measures how much the binned feature proportions differ (0 = same distribution, 1 = disjoint bins). It is not a statistical test, and drift alone does not establish accuracy degradation. Use it alongside labeled evaluation.
