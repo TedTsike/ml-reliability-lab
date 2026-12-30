@@ -29,3 +29,13 @@ print(binary_log_loss([0, 1], [0.5, 0.5]))  # approximately 0.693
 ```
 
 Both are lower-is-better metrics. Log loss uses natural logarithms and an explicit true-class probability floor to handle confident wrong predictions. The Brier score combines calibration and discrimination; neither score proves reliability on new data.
+
+## Reliability diagrams and calibration error
+
+```python
+from calibration import reliability_bins, expected_calibration_error
+print(expected_calibration_error([0, 1], [0.2, 0.8], n_bins=2))  # about 0.2
+print(reliability_bins([0, 1], [0.2, 0.8], n_bins=2))
+```
+
+Compare predicted positive-class probabilities with observed positive frequencies. Empty bins have no estimates. ECE depends on binning and sample size; report bin counts and evaluate on held-out predictions, not training data.
