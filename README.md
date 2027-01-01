@@ -48,3 +48,12 @@ print(histogram_total_variation([0, 0, 1, 1], [0, 1, 1, 1], edges=[0.5])) # 0.25
 ```
 
 Fixed reference-selected edges include both tails. Histogram total variation measures how much the binned feature proportions differ (0 = same distribution, 1 = disjoint bins). It is not a statistical test, and drift alone does not establish accuracy degradation. Use it alongside labeled evaluation.
+
+## Decision thresholds
+
+```python
+from thresholds import threshold_report
+print(threshold_report([0, 0, 1, 1], [.1, .7, .6, .9], [.5, .8]))
+```
+
+The report includes confusion counts, precision, recall, specificity, F1, accuracy and balanced accuracy at each supplied threshold. Scores equal to a threshold predict the positive class. Undefined rates are returned as None, not zero. Select thresholds using validation data and report final performance on an untouched test set; the sweep does not automatically choose a threshold.
