@@ -66,3 +66,12 @@ print(subgroup_report([0, 1, 0, 1], [.1, .9, .9, .1], ["A", "A", "B", "B"]))
 ```
 
 Returns support, positive count, accuracy, Brier score, precision and recall per supplied group. Small or single-class groups can be noisy or have undefined rates. Report support and avoid interpreting descriptive differences as causal evidence or as a complete fairness assessment.
+
+## Selective prediction
+
+```python
+from selective_prediction import risk_coverage
+print(risk_coverage([0, 1, 0], [.1, .8, .6], [.5, .8, 1]))
+```
+
+For a binary classifier, confidence is max(p, 1-p). The report gives coverage and error rate among retained predictions at each minimum confidence. A zero-retention policy has undefined risk, not zero risk. Calibrate or select the policy on validation data and evaluate independently; this does not guarantee safety under distribution shift.
