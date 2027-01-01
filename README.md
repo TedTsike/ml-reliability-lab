@@ -75,3 +75,14 @@ print(risk_coverage([0, 1, 0], [.1, .8, .6], [.5, .8, 1]))
 ```
 
 For a binary classifier, confidence is max(p, 1-p). The report gives coverage and error rate among retained predictions at each minimum confidence. A zero-retention policy has undefined risk, not zero risk. Calibrate or select the policy on validation data and evaluate independently; this does not guarantee safety under distribution shift.
+
+## Paired uncertainty estimates
+
+```python
+from paired_bootstrap import paired_group_bootstrap
+print(paired_group_bootstrap([0.1, 0.2, 0.4, 0.5],
+                             [0.3, 0.4, 0.5, 0.7],
+                             ["A", "A", "B", "B"], seed=7))
+```
+
+Resamples entire independent groups with replacement and preserves pairing between two models on the same observations. Reports the row-weighted mean difference (first minus second) and a percentile interval. The metric must be a per-observation additive loss or score. With few or dependent groups the interval is unreliable; it is not a formal significance test. Do not use a row bootstrap for dependent observations.
