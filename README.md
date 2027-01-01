@@ -57,3 +57,12 @@ print(threshold_report([0, 0, 1, 1], [.1, .7, .6, .9], [.5, .8]))
 ```
 
 The report includes confusion counts, precision, recall, specificity, F1, accuracy and balanced accuracy at each supplied threshold. Scores equal to a threshold predict the positive class. Undefined rates are returned as None, not zero. Select thresholds using validation data and report final performance on an untouched test set; the sweep does not automatically choose a threshold.
+
+## Subgroup evaluation
+
+```python
+from subgroup_metrics import subgroup_report
+print(subgroup_report([0, 1, 0, 1], [.1, .9, .9, .1], ["A", "A", "B", "B"]))
+```
+
+Returns support, positive count, accuracy, Brier score, precision and recall per supplied group. Small or single-class groups can be noisy or have undefined rates. Report support and avoid interpreting descriptive differences as causal evidence or as a complete fairness assessment.
